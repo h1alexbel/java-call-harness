@@ -4,10 +4,10 @@
 #import themes.simple: *
 #import "theme.typ": *
 
-#let title = Generation of Method Call Harnesses
-#let subtitle = for Static Analysis of Java Programs
-#let author = Белявский Алексей Вадимович
-#let institution = Факультет компьютерных наук, НИУ ВШЭ
+#let title = "Generation of Method Call Harnesses"
+#let subtitle = "for Static Analysis of Java Programs"
+#let author = "Белявский Алексей Вадимович"
+#let institution = "Факультет компьютерных наук, НИУ ВШЭ"
 #let year = 2026
 #show: simple-theme.with(
   aspect-ratio: "16-9",
