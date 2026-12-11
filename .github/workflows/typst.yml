@@ -31,13 +31,15 @@ jobs:
           typst-version: '0.15.1'
       - name: Compile documents
         run: |
+          set -euo pipefail
           mkdir -p site
-          for source in keynotes/*.typ; do
-            [ -f "$source" ] || continue
+          while IFS= read -r -d '' source; do
             name=$(basename "$source" .typ)
             echo "Compiling $source..."
             typst compile "$source" "site/$name.pdf"
-          done
+          done < <(find keynotes -type f -name '*.typ' -print0)
+          test -n "$(find site -name '*.pdf' -print -quit)" \
+            || { echo "No PDFs generated"; exit 1; }
       - name: Generate index
         run: |
           cat > site/index.html <<'EOF'
