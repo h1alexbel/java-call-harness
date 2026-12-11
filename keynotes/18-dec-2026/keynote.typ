@@ -1,6 +1,6 @@
 // # SPDX-FileCopyrightText: Copyright (c) 2026 Aliaksei Bialiauski
 // # SPDX-License-Identifier: MIT
-#import "@preview/touying:0.8.0": *
+#import "@preview/touying:0.8.1": *
 #import themes.simple: *
 #import "theme.typ": *
 
