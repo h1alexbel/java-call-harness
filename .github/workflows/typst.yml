@@ -1,0 +1,73 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Aliaksei Bialiauski
+# SPDX-License-Identifier: MIT
+name: typst
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'keynotes/**'
+      - '.github/workflows/typst.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-26.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Typst
+        uses: typst-community/setup-typst@v5
+        with:
+          typst-version: '0.15.1'
+      - name: Compile documents
+        run: |
+          mkdir -p site
+          for source in keynotes/*.typ; do
+            [ -f "$source" ] || continue
+            name=$(basename "$source" .typ)
+            echo "Compiling $source..."
+            typst compile "$source" "site/$name.pdf"
+          done
+      - name: Generate index
+        run: |
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <title>Documents</title>
+          </head>
+          <body>
+            <h1>Documents</h1>
+            <ul>
+          EOF
+          for pdf in site/*.pdf; do
+            [ -f "$pdf" ] || continue
+            name=$(basename "$pdf")
+
+            echo "<li><a href=\"$name\">$name</a></li>" >> site/index.html
+          done
+          cat >> site/index.html <<'EOF'
+            </ul>
+          </body>
+          </html>
+          EOF
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
