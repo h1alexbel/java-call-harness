@@ -22,7 +22,8 @@ path = [
     "**/README.md",
     "CITATION.cff",
     "CNAME",
-    "CODE_OF_CONDUCT.md"
+    "CODE_OF_CONDUCT.md",
+    "**.svg",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "Copyright (c) 2026 Aliaksei Bialiauski"
