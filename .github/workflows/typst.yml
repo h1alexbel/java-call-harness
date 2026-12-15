@@ -17,7 +17,7 @@ concurrency:
   group: typst-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  publish:
+  compile:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout
