@@ -5,23 +5,20 @@ on:
   push:
     branches:
       - master
-    paths:
-      - 'keynotes/**'
-      - '.github/workflows/typst.yml'
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: github-pages
+  group: typst-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   publish:
     runs-on: ubuntu-26.04
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -29,47 +26,9 @@ jobs:
         uses: typst-community/setup-typst@v5
         with:
           typst-version: '0.15.1'
-      - name: Compile documents
-        run: |
-          set -euo pipefail
-          mkdir -p site
-          while IFS= read -r -d '' source; do
-            name=$(basename "$source" .typ)
-            echo "Compiling $source..."
-            typst compile "$source" "site/$name.pdf"
-          done < <(find keynotes -type f -name '*.typ' -print0)
-          test -n "$(find site -name '*.pdf' -print -quit)" \
-            || { echo "No PDFs generated"; exit 1; }
-      - name: Generate index
-        run: |
-          cat > site/index.html <<'EOF'
-          <!DOCTYPE html>
-          <html lang="en">
-          <head>
-            <meta charset="UTF-8">
-            <title>Documents</title>
-          </head>
-          <body>
-            <h1>Documents</h1>
-            <ul>
-          EOF
-          for pdf in site/*.pdf; do
-            [ -f "$pdf" ] || continue
-            name=$(basename "$pdf")
-
-            echo "<li><a href=\"$name\">$name</a></li>" >> site/index.html
-          done
-          cat >> site/index.html <<'EOF'
-            </ul>
-          </body>
-          </html>
-          EOF
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+      - name: Setup Just
+        uses: extractions/setup-just@v3
         with:
-          path: site
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          just-version: '1.59.0'
+      - name: Compile documents
+        run: just typst
