@@ -4,4 +4,4 @@
 # Compile all the `*.typ` documents to PDFs.
 typst:
     mkdir -p target
-    find keynotes -name '*.typ' -exec sh -c 'for f do typst compile "$f" "target/$(basename "$f" .typ).pdf"; done' sh {} +
+    find keynotes -name '*.typ' -exec sh -c 'for f do typst compile "$f" "target/$(basename "$f" .typ).pdf" && echo "Compiled: $f 👍"; done' sh {} +
