@@ -4,6 +4,7 @@
 
 Generation of Method Call Chains in Java Programs for Static Analysis.
 
+<!-- markdownlint-disable-next-line MD059 -->
 Generated PDFs are [here](https://www.h1alexbel.xyz/java-call-harness/).
 
 **Motivation**. Analyzing methods in isolation may not capture relevant
@@ -33,7 +34,7 @@ class A {
 }
 ```
 
-To analyze its construction-method depedency, we create harness method for each
+To analyze its construction-method dependency, we create harness method for each
 constructor. This harness method invokes all the non-static, non-private
 methods of the object.
 
