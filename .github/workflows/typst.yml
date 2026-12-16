@@ -27,7 +27,7 @@ jobs:
         with:
           typst-version: '0.15.1'
       - name: Setup Just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
         with:
           just-version: '1.59.0'
       - name: Compile documents
