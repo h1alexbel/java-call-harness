@@ -1,3 +1,5 @@
+// # SPDX-FileCopyrightText: Copyright (c) 2026 Aliaksei Bialiauski
+// # SPDX-License-Identifier: MIT
 #import "@preview/fletcher:0.6.0" as fletcher: diagram, node, edge
 
 #let diagram = diagram(
