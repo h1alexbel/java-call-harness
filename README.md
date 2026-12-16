@@ -17,19 +17,23 @@ making them available to static analysis.
 Suppose we have this Java class:
 
 ```java
-class A {
+public class A {
   String value;
 
-  A() {
+  public A() {
     value = null;
   }
 
-  A(String s) {
+  public A(String s) {
     value = s;
   }
 
-  void foo() {
+  public void foo() {
     value.toString(); // NullPointerException here!
+  }
+
+  public void bar() {
+    // good method
   }
 }
 ```
@@ -41,10 +45,12 @@ methods of the object.
 Generated harness for `A()`:
 
 ```java
-void h0(boolean c0) {
+void h0(boolean c0, boolean c1) {
     A a = new A();
     if (c0) {
         a.foo(); // NPE can be detected, if c0=true
+    } else if (c1) {
+        a.bar();
     }
 }
 ```
@@ -52,10 +58,12 @@ void h0(boolean c0) {
 Generated harness for `A(String s)`:
 
 ```java
-void h0(String A$s, boolean c0) {
+void h0(String A$s, boolean c0, boolean c1) {
     A a = new A(A$s);
     if (c0) {
         a.foo(); // save path
+    } else if (c1) {
+        a.bar();
     }
 }
 ```
